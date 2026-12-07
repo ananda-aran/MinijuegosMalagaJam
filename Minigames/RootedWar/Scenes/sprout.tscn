@@ -1,0 +1,229 @@
+[gd_scene format=3 uid="uid://c5m3usxqs2xqk"]
+
+[ext_resource type="Texture2D" uid="uid://c7l8i6uttr05f" path="res://Minigames/RootedWar/Assets/sprites/brote_sembrado (3).png" id="1_f5mef"]
+[ext_resource type="Script" uid="uid://cscv7cghi6uyw" path="res://Minigames/RootedWar/Scripts/RootedWar_Sprout.gd" id="1_xw3ao"]
+[ext_resource type="Texture2D" uid="uid://caro6n4jd6nl4" path="res://Minigames/RootedWar/Assets/sprites/brote_sembrado (2).png" id="2_sacb1"]
+[ext_resource type="Script" uid="uid://c6rey15tons38" path="res://Minigames/RootedWar/Scripts/RootedWar_ThrowComponent.gd" id="4_s223x"]
+[ext_resource type="AudioStream" uid="uid://cbmbc8tponq0h" path="res://Minigames/RootedWar/Assets/audio/efecto disparo 1.mp3" id="5_0avps"]
+[ext_resource type="Script" uid="uid://ddydyd0ao732u" path="res://Minigames/RootedWar/Scripts/RootedWar_Trail2D.gd" id="6_1f4xp"]
+[ext_resource type="Texture2D" uid="uid://drgd5lwjhx0f5" path="res://Minigames/RootedWar/Assets/sprites/effects/exp2_0.png" id="7_34l0v"]
+[ext_resource type="AudioStream" uid="uid://dkyvmpbti4u4t" path="res://Minigames/RootedWar/Assets/audio/explosion.mp3" id="8_dorq6"]
+[ext_resource type="Texture2D" uid="uid://5rouvs4b2svg" path="res://Minigames/RootedWar/Assets/sprites/effects/DustParticle.png" id="9_q3uv6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yis3d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_f5mef")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_sacb1")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Curve" id="Curve_u5rkj"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.03685, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_mlvou"]
+colors = PackedColorArray(0, 0, 0, 0.898039, 1, 0, 0, 0.584314)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dorq6"]
+atlas = ExtResource("7_34l0v")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3uv6"]
+atlas = ExtResource("7_34l0v")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pxh0f"]
+atlas = ExtResource("7_34l0v")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3k52"]
+atlas = ExtResource("7_34l0v")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2okex"]
+atlas = ExtResource("7_34l0v")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chchr"]
+atlas = ExtResource("7_34l0v")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujs42"]
+atlas = ExtResource("7_34l0v")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2j2p"]
+atlas = ExtResource("7_34l0v")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rdc6v"]
+atlas = ExtResource("7_34l0v")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3pep"]
+atlas = ExtResource("7_34l0v")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4syx1"]
+atlas = ExtResource("7_34l0v")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wovea"]
+atlas = ExtResource("7_34l0v")
+region = Rect2(192, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1fgk"]
+atlas = ExtResource("7_34l0v")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gfy46"]
+atlas = ExtResource("7_34l0v")
+region = Rect2(64, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hojbb"]
+atlas = ExtResource("7_34l0v")
+region = Rect2(128, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ls5eu"]
+atlas = ExtResource("7_34l0v")
+region = Rect2(192, 192, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ag81q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dorq6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q3uv6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pxh0f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r3k52")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2okex")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_chchr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujs42")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o2j2p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rdc6v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q3pep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4syx1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wovea")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n1fgk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gfy46")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hojbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ls5eu")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="Curve" id="Curve_hog4b"]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 0.6292135), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_a3vk7"]
+colors = PackedColorArray(0.27058825, 0.14901961, 0.03529412, 1, 0.38410568, 0.25030932, 0.050708726, 0)
+
+[node name="Sprout" type="Node2D" unique_id=259105771]
+z_index = 1
+script = ExtResource("1_xw3ao")
+
+[node name="Brote" type="AnimatedSprite2D" parent="." unique_id=1695885432]
+position = Vector2(0, -16)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_yis3d")
+autoplay = "default"
+
+[node name="GrowTimer" type="Timer" parent="." unique_id=948053698]
+wait_time = 3.0
+one_shot = true
+
+[node name="ThrowComponent" type="Node" parent="." unique_id=1526034522]
+script = ExtResource("4_s223x")
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="ThrowComponent" unique_id=1523881829]
+stream = ExtResource("5_0avps")
+
+[node name="ThrowTimer" type="Timer" parent="ThrowComponent" unique_id=1148987694]
+one_shot = true
+
+[node name="Trail2D" type="Line2D" parent="." unique_id=2021888349]
+width = 25.0
+width_curve = SubResource("Curve_u5rkj")
+default_color = Color(0, 0, 0, 1)
+gradient = SubResource("Gradient_mlvou")
+script = ExtResource("6_1f4xp")
+length = 15
+
+[node name="Explosion" type="AnimatedSprite2D" parent="." unique_id=18902751]
+visible = false
+position = Vector2(-9, -30)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_ag81q")
+frame = 16
+frame_progress = 1.0
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="Explosion" unique_id=273067358]
+stream = ExtResource("8_dorq6")
+pitch_scale = 1.5
+
+[node name="DustEffect" type="CPUParticles2D" parent="." unique_id=1256274124]
+position = Vector2(-2, 20)
+emitting = false
+amount = 12
+texture = ExtResource("9_q3uv6")
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.9
+emission_shape = 3
+emission_rect_extents = Vector2(31.48, 1.165)
+direction = Vector2(0, -1)
+spread = 80.0
+gravity = Vector2(0, -20)
+initial_velocity_min = 30.0
+initial_velocity_max = 80.0
+damping_min = 60.0
+damping_max = 100.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.1
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("Curve_hog4b")
+color_ramp = SubResource("Gradient_a3vk7")

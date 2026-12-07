@@ -64,7 +64,7 @@ vertical_alignment = 1
 [node name="Player 1" type="Node2D" parent="PlayerSelectionContent" unique_id=1454617281 node_paths=PackedStringArray("buttonSprite")]
 position = Vector2(375, 641)
 script = ExtResource("2_2ny7y")
-buttonColor = Color(0.8156863, 0.28235295, 0.3372549, 1)
+buttonColor = Color(0.3372549, 0.7058824, 0.9137255, 1)
 buttonSprite = NodePath("Sprite")
 
 [node name="Sprite" type="Sprite2D" parent="PlayerSelectionContent/Player 1" unique_id=1055041605]
@@ -75,7 +75,7 @@ texture = ExtResource("1_hqt01")
 [node name="Player 2" type="Node2D" parent="PlayerSelectionContent" unique_id=1459564953 node_paths=PackedStringArray("buttonSprite")]
 position = Vector2(769, 641)
 script = ExtResource("2_2ny7y")
-buttonColor = Color(0.16078432, 0.41568628, 0.76862746, 1)
+buttonColor = Color(0, 0.61960787, 0.4509804, 1)
 buttonSprite = NodePath("Sprite")
 playerId = 1
 
@@ -88,7 +88,7 @@ metadata/Color = Color(1, 1, 1, 1)
 [node name="Player 3" type="Node2D" parent="PlayerSelectionContent" unique_id=1279253964 node_paths=PackedStringArray("buttonSprite")]
 position = Vector2(1152, 641)
 script = ExtResource("2_2ny7y")
-buttonColor = Color(0.3254902, 0.654902, 0.29803923, 1)
+buttonColor = Color(0.9411765, 0.89411765, 0.25882354, 1)
 buttonSprite = NodePath("Sprite")
 playerId = 2
 
@@ -101,7 +101,7 @@ metadata/Color = Color(1, 1, 1, 1)
 [node name="Player 4" type="Node2D" parent="PlayerSelectionContent" unique_id=1368542756 node_paths=PackedStringArray("buttonSprite")]
 position = Vector2(1518, 641)
 script = ExtResource("2_2ny7y")
-buttonColor = Color(0.6745098, 0.65882355, 0.27450982, 1)
+buttonColor = Color(0.8, 0.4745098, 0.654902, 1)
 buttonSprite = NodePath("Sprite")
 playerId = 3
 

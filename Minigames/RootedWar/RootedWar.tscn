@@ -1,0 +1,226 @@
+[gd_scene format=3 uid="uid://clywki5ht6wm3"]
+
+[ext_resource type="Script" uid="uid://dsr7s6q5p53mr" path="res://Minigames/RootedWar/Scripts/RootedWar.gd" id="1_8prk0"]
+[ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="2_4af8l"]
+[ext_resource type="Texture2D" uid="uid://d3woixgg4bnx3" path="res://Minigames/RootedWar/Assets/sprites/tutorial.png" id="4_wjcab"]
+[ext_resource type="AudioStream" uid="uid://dvk4i4li3y8j8" path="res://Minigames/RootedWar/Assets/audio/410578__manuelgraf__game-win-screen-background-music.mp3" id="5_wjcab"]
+[ext_resource type="Texture2D" uid="uid://hrfqfdligsm2" path="res://Minigames/RootedWar/Assets/sprites/Level/campofondo2_sin_valla.png" id="6_2tgso"]
+[ext_resource type="Shader" uid="uid://e375u5xlwl78" path="res://Minigames/RootedWar/Shader/expanding_area.gdshader" id="7_6nvqe"]
+[ext_resource type="Texture2D" uid="uid://cl3nb7tni0j2j" path="res://Minigames/RootedWar/Assets/sprites/Level/hierba_abajo_izq.png" id="8_cx4ln"]
+[ext_resource type="Texture2D" uid="uid://bbsfc0vqxj3kv" path="res://Minigames/RootedWar/Assets/sprites/Level/hierba_arriba_izq.png" id="9_2tgso"]
+[ext_resource type="Script" uid="uid://dfnwhhx3y0810" path="res://Minigames/RootedWar/Scripts/RootedWar_ExpandingArea.gd" id="9_cx4ln"]
+[ext_resource type="Texture2D" uid="uid://c4cjnti8al2ao" path="res://Minigames/RootedWar/Assets/sprites/Level/hierba_arriba_der.png" id="10_aukmt"]
+[ext_resource type="PackedScene" uid="uid://c5m3usxqs2xqk" path="res://Minigames/RootedWar/Scenes/sprout.tscn" id="11_6nvqe"]
+[ext_resource type="PackedScene" uid="uid://85pd336clim0" path="res://Minigames/RootedWar/Scenes/player_1.tscn" id="11_d5ec7"]
+[ext_resource type="Texture2D" uid="uid://b84kbmeapasui" path="res://Minigames/RootedWar/Assets/sprites/Level/hierba_abajo_der.png" id="11_wjcab"]
+[ext_resource type="PackedScene" uid="uid://7r75uyu2gfn" path="res://Minigames/RootedWar/Scenes/player_2.tscn" id="12_h5cgy"]
+[ext_resource type="Texture2D" uid="uid://dooctoqy2aq60" path="res://Minigames/RootedWar/Assets/sprites/Level/vallas_cruz_recortada.png" id="13_2tgso"]
+[ext_resource type="PackedScene" uid="uid://b48uakm4uu63c" path="res://Minigames/RootedWar/Scenes/player_4.tscn" id="14_6nvqe"]
+[ext_resource type="PackedScene" uid="uid://uuro2eni3loa" path="res://Minigames/RootedWar/Scenes/player_3.tscn" id="14_8veko"]
+[ext_resource type="Texture2D" uid="uid://dd7fo44n710nk" path="res://Minigames/RootedWar/Assets/sprites/marcador.png" id="18_aukmt"]
+[ext_resource type="Script" uid="uid://boxjouqsujq38" path="res://Minigames/RootedWar/Scripts/RootedWar_UiManager.gd" id="18_wjcab"]
+
+[sub_resource type="Resource" id="Resource_eg33a"]
+script = ExtResource("2_4af8l")
+minigameName = "Rooted War"
+description = "Los enemigos quieren echar a perder tu campo. ¡No se lo permitas! Machaca para arrancar una planta y lánzala contra ellos. ¡Cuidado! ¡Si te agachas cuando no toca te darás un buen tirón en la espalda!"
+tutorialImage = ExtResource("4_wjcab")
+developersAndPosition = Dictionary[String, String]({
+"AlexRoivas": "Arte y diseño",
+"Gaulent": "Programación y diseño"
+})
+metadata/_custom_type_script = "uid://drgtpugs7dwxs"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6nvqe"]
+shader = ExtResource("7_6nvqe")
+shader_parameter/origin = Vector2(0.5, 0.5)
+shader_parameter/radius = 0.0
+shader_parameter/softness = 0.05
+shader_parameter/sprite_size = Vector2(512, 256)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aukmt"]
+shader = ExtResource("7_6nvqe")
+shader_parameter/origin = Vector2(0.5, 0.5)
+shader_parameter/radius = 0.0
+shader_parameter/softness = 0.05
+shader_parameter/sprite_size = Vector2(512, 256)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2tgso"]
+shader = ExtResource("7_6nvqe")
+shader_parameter/origin = Vector2(0.5, 0.5)
+shader_parameter/radius = 0.0
+shader_parameter/softness = 0.05
+shader_parameter/sprite_size = Vector2(512, 256)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cx4ln"]
+shader = ExtResource("7_6nvqe")
+shader_parameter/origin = Vector2(0.5, 0.5)
+shader_parameter/radius = 0.0
+shader_parameter/softness = 0.050000002375
+shader_parameter/sprite_size = Vector2(512, 256)
+
+[node name="RootedWar" type="Node2D" unique_id=1523761579 node_paths=PackedStringArray("players") groups=["GameManager"]]
+y_sort_enabled = true
+texture_filter = 1
+script = ExtResource("1_8prk0")
+sprout = ExtResource("11_6nvqe")
+players = [NodePath("Player 1"), NodePath("Player 2"), NodePath("Player 3"), NodePath("Player 4")]
+minigameData = SubResource("Resource_eg33a")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1699606403]
+stream = ExtResource("5_wjcab")
+
+[node name="Map" type="Node2D" parent="." unique_id=1153815385]
+position = Vector2(960, 540)
+
+[node name="Fondo" type="Sprite2D" parent="Map" unique_id=1772995534]
+z_index = -2
+texture = ExtResource("6_2tgso")
+
+[node name="HierbaAbajoIzq" type="Sprite2D" parent="Map" unique_id=2137653168]
+z_index = -1
+material = SubResource("ShaderMaterial_6nvqe")
+position = Vector2(-383, 210)
+texture = ExtResource("8_cx4ln")
+script = ExtResource("9_cx4ln")
+
+[node name="HierbaArribaIzq" type="Sprite2D" parent="Map" unique_id=188643138]
+z_index = -1
+material = SubResource("ShaderMaterial_aukmt")
+position = Vector2(-389, -194)
+texture = ExtResource("9_2tgso")
+script = ExtResource("9_cx4ln")
+
+[node name="HierbaArribaDer" type="Sprite2D" parent="Map" unique_id=1695062088]
+z_index = -1
+material = SubResource("ShaderMaterial_2tgso")
+position = Vector2(425, -195.66663)
+texture = ExtResource("10_aukmt")
+script = ExtResource("9_cx4ln")
+
+[node name="HierbaAbajoDer" type="Sprite2D" parent="Map" unique_id=139612647]
+z_index = -1
+material = SubResource("ShaderMaterial_cx4ln")
+position = Vector2(424, 210)
+texture = ExtResource("11_wjcab")
+script = ExtResource("9_cx4ln")
+
+[node name="VallasCruzRecortada" type="Sprite2D" parent="Map" unique_id=1685219984]
+position = Vector2(20, 12)
+texture = ExtResource("13_2tgso")
+
+[node name="Player 1" parent="." unique_id=2081441962 node_paths=PackedStringArray("expanding_area") instance=ExtResource("11_d5ec7")]
+position = Vector2(445.1667, 760.6667)
+expanding_area = NodePath("../Map/HierbaAbajoIzq")
+
+[node name="Player 2" parent="." unique_id=626101992 node_paths=PackedStringArray("expanding_area") instance=ExtResource("12_h5cgy")]
+position = Vector2(667.8333, 408)
+expanding_area = NodePath("../Map/HierbaArribaIzq")
+
+[node name="Player 3" parent="." unique_id=1529044196 node_paths=PackedStringArray("expanding_area") instance=ExtResource("14_8veko")]
+position = Vector2(1268.5, 376)
+scale = Vector2(-1, 1)
+expanding_area = NodePath("../Map/HierbaArribaDer")
+
+[node name="Player 4" parent="." unique_id=545644323 node_paths=PackedStringArray("expanding_area") instance=ExtResource("14_6nvqe")]
+position = Vector2(1575.1667, 751.3334)
+scale = Vector2(-1, 1)
+expanding_area = NodePath("../Map/HierbaAbajoDer")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=848878177 node_paths=PackedStringArray("labels")]
+script = ExtResource("18_wjcab")
+labels = [NodePath("MarginContainer/VBoxContainer/HBoxContainerBottom/TextureRect1"), NodePath("MarginContainer/VBoxContainer/HBoxContainerTop/TextureRect2"), NodePath("MarginContainer/VBoxContainer/HBoxContainerTop/TextureRect3"), NodePath("MarginContainer/VBoxContainer/HBoxContainerBottom/TextureRect4")]
+
+[node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=703715650]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/MarginContainer" unique_id=520043312]
+layout_mode = 2
+
+[node name="HBoxContainerTop" type="HBoxContainer" parent="UI/MarginContainer/VBoxContainer" unique_id=888793947]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="UI/MarginContainer/VBoxContainer/HBoxContainerTop" unique_id=428402846]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("18_aukmt")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="UI/MarginContainer/VBoxContainer/HBoxContainerTop/TextureRect2" unique_id=1663618013]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 38
+text = "Jugador 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect3" type="TextureRect" parent="UI/MarginContainer/VBoxContainer/HBoxContainerTop" unique_id=1617103180]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("18_aukmt")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="UI/MarginContainer/VBoxContainer/HBoxContainerTop/TextureRect3" unique_id=350875776]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 38
+text = "Jugador 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="UI/MarginContainer/VBoxContainer" unique_id=2132025260]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainerBottom" type="HBoxContainer" parent="UI/MarginContainer/VBoxContainer" unique_id=108687995]
+layout_mode = 2
+
+[node name="TextureRect1" type="TextureRect" parent="UI/MarginContainer/VBoxContainer/HBoxContainerBottom" unique_id=752131095]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("18_aukmt")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="UI/MarginContainer/VBoxContainer/HBoxContainerBottom/TextureRect1" unique_id=707189428]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 38
+text = "Jugador 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect4" type="TextureRect" parent="UI/MarginContainer/VBoxContainer/HBoxContainerBottom" unique_id=433302356]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("18_aukmt")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="UI/MarginContainer/VBoxContainer/HBoxContainerBottom/TextureRect4" unique_id=728008336]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 38
+text = "Jugador 4"
+horizontal_alignment = 1
+vertical_alignment = 1

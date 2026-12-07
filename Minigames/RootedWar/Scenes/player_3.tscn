@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://uuro2eni3loa"]
+
+[ext_resource type="PackedScene" uid="uid://85pd336clim0" path="res://Minigames/RootedWar/Scenes/player_1.tscn" id="1_nisug"]
+[ext_resource type="SpriteFrames" uid="uid://oods7ncdblkc" path="res://Minigames/RootedWar/Resources/yellow_player_sprites.tres" id="2_casey"]
+
+[node name="Player" unique_id=1529044196 instance=ExtResource("1_nisug")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1508222309]
+sprite_frames = ExtResource("2_casey")

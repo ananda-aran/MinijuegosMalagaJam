@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://85pd336clim0"]
+
+[ext_resource type="Script" uid="uid://jepn7flq60yl" path="res://Minigames/RootedWar/Scripts/RootedWar_Player.gd" id="1_y36je"]
+[ext_resource type="SpriteFrames" uid="uid://82c8gioiq2g" path="res://Minigames/RootedWar/Resources/blue_player_sprites.tres" id="2_0fn2v"]
+[ext_resource type="Texture2D" uid="uid://bxv1tep84khv6" path="res://Minigames/RootedWar/Assets/sprites/effects/back_pain.png" id="3_0fn2v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkiun"]
+atlas = ExtResource("3_0fn2v")
+region = Rect2(0, 0, 33, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mes1s"]
+atlas = ExtResource("3_0fn2v")
+region = Rect2(33, 0, 33, 65)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ym2e7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pkiun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mes1s")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.5
+}]
+
+[node name="Player" type="Node2D" unique_id=71383742]
+z_index = 1
+script = ExtResource("1_y36je")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1508222309]
+position = Vector2(0, -51)
+sprite_frames = ExtResource("2_0fn2v")
+autoplay = "default"
+
+[node name="Spawner" type="Node2D" parent="." unique_id=326571669]
+position = Vector2(38, 8)
+
+[node name="BackPain" type="AnimatedSprite2D" parent="." unique_id=60384918]
+visible = false
+position = Vector2(-59, -47.000004)
+rotation = 0.10471976
+sprite_frames = SubResource("SpriteFrames_ym2e7")
+autoplay = "default"
+frame_progress = 0.44825447

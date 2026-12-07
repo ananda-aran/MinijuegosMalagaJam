@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b48uakm4uu63c"]
+
+[ext_resource type="PackedScene" uid="uid://85pd336clim0" path="res://Minigames/RootedWar/Scenes/player_1.tscn" id="1_jrxnr"]
+[ext_resource type="SpriteFrames" uid="uid://b0a53uqb1dqqx" path="res://Minigames/RootedWar/Resources/pink_player_sprites.tres" id="2_spyro"]
+
+[node name="Player" unique_id=1529044196 instance=ExtResource("1_jrxnr")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1508222309]
+sprite_frames = ExtResource("2_spyro")
