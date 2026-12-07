@@ -30,6 +30,7 @@ func unfreeze():
 	freeze=false
 
 func frozen():
+	hide()
 	freeze=true
 	linear_velocity=Vector3.ZERO
 	
@@ -38,6 +39,6 @@ func _physics_process(delta: float) -> void:
 	if shot==true:
 		if linear_velocity.length() >= 0.1:
 			sped_up=true
-		if linear_velocity.length() <= 0.09 and sped_up==true:
+		if linear_velocity.length() <= 0.1 and sped_up==true:
 			linear_damp=15
 			stopping.emit()

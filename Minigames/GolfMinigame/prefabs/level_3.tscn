@@ -1,12 +1,23 @@
 [gd_scene format=3 uid="uid://fhk5ueejtv8u"]
 
 [ext_resource type="PackedScene" uid="uid://dy3uqkroxx4ja" path="res://Minigames/GolfMinigame/prefabs/goal.tscn" id="1_0p37q"]
+[ext_resource type="Material" uid="uid://dcv2us2kl10rp" path="res://Minigames/GolfMinigame/materials/golf_background3.tres" id="2_kdsxb"]
 [ext_resource type="PackedScene" uid="uid://dyahcufbuetg7" path="res://Minigames/GolfMinigame/assets/level2-col.glb" id="2_okckc"]
+[ext_resource type="PackedScene" uid="uid://bs0o1i2n1y0w3" path="res://Minigames/GolfMinigame/assets/LEVEL2DRESSING.glb" id="3_okckc"]
+[ext_resource type="Texture2D" uid="uid://djmrjgvi3uq61" path="res://Minigames/GolfMinigame/assets/level3linedrawing.png" id="4_xg4yk"]
+
+[sub_resource type="Environment" id="Environment_kdsxb"]
+background_mode = 3
+background_color = Color(0, 0.5174933, 0.54518914, 1)
+ambient_light_color = Color(0.08398601, 0.32310814, 0.42800125, 1)
+ambient_light_energy = 1.56
+ssao_intensity = 1.95
 
 [node name="TestLevel" type="Node3D" unique_id=869477382]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=689115719]
 transform = Transform3D(-0.65428054, 0.52817196, -0.54124993, 0.0066892817, 0.71971446, 0.694238, 0.7562224, 0.45060584, -0.47442818, -4.0788527, 5.0559573, -1.7857323)
+current = true
 fov = 35.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=11143895]
@@ -14,7 +25,42 @@ transform = Transform3D(0.70041543, 0.414457, -0.5810712, 0.54037356, 0.22393045
 shadow_blur = 1.896
 
 [node name="Goal" parent="." unique_id=811432296 instance=ExtResource("1_0p37q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008918822, 0.06628531, 4.9528704)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008918822, 0.06628531, 4.984541)
+
+[node name="MeshInstance3D" parent="Goal" index="0" unique_id=1661697126]
+surface_material_override/0 = ExtResource("2_kdsxb")
+
+[node name="MeshInstance3D2" parent="Goal" index="1" unique_id=2130959532]
+surface_material_override/0 = ExtResource("2_kdsxb")
 
 [node name="level2-col" parent="." unique_id=565290587 instance=ExtResource("2_okckc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7697852, -0.28723812, 9.595188)
+
+[node name="LEVEL2DRESSING" parent="." unique_id=451684853 instance=ExtResource("3_okckc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7697852, -0.28723812, 9.595188)
+
+[node name="Control" type="Control" parent="." unique_id=632562894]
+z_index = -6
+z_as_relative = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Control" unique_id=1418736788]
+layer = -5
+
+[node name="TextureRect" type="TextureRect" parent="Control/CanvasLayer" unique_id=2014234155]
+z_index = -6
+z_as_relative = false
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("4_xg4yk")
+expand_mode = 2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1404746673]
+environment = SubResource("Environment_kdsxb")
+
+[editable path="Goal"]

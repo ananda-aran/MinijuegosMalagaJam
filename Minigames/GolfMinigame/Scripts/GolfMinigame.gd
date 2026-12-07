@@ -4,7 +4,7 @@ extends MinigameBase
 
 #@onready var ball = $"ball start/ball"
 @onready var arrow = $"ball start/Rotate_Arrow"
-@onready var labelstart = $UI/Label
+@onready var labelstart = $UI/CanvasLayer/Label
 @onready var start_point = $"ball start"
 
 @onready var current_ball #=$"ball start/ball" #DEBUG
@@ -19,12 +19,12 @@ signal end_game
 
 func _ready() -> void:
 	print("ready")
-	instantiate_level()
-	set_double_physics()
 	print(PlayersController.GetCurrentPlayersIds())
 	
 func OnMinigameStarted() -> void:
 	print("Game start")
+	instantiate_level()
+	set_double_physics()
 	game_turns()
 	InputController.playerButtonPressed.connect(shoot)
 	
@@ -36,14 +36,22 @@ func _physics_process(delta: float) -> void:
 	rotate_arrow()
 
 func instantiate_level():
-	var level = load("res://Minigames/GolfMinigame/prefabs/level_2.tscn").instantiate()
+	#var level = load("res://Minigames/GolfMinigame/prefabs/level_1.tscn").instantiate()
+	var level
+	var randomnumber = randi_range(0,2)
+	if randomnumber==0:
+		level = load("res://Minigames/GolfMinigame/prefabs/level_1.tscn").instantiate()
+	if randomnumber==1:
+		level = load("res://Minigames/GolfMinigame/prefabs/level_2.tscn").instantiate()
+	if randomnumber==2:
+		level = load("res://Minigames/GolfMinigame/prefabs/level_3.tscn").instantiate()
 	add_child(level)
 
 func game_turns():
 	#await get_tree().create_timer(2).timeout
 	for player in PlayersController.GetCurrentPlayersIds():
 
-		labelstart.text=str(player)+ " start"
+		labelstart.text=PlayersController.GetPlayerNickName(player)+ " start"
 		labelstart.show()
 		
 		
@@ -52,7 +60,7 @@ func game_turns():
 		#new_ball.global_position=start_point.global_position
 		new_ball.player=player
 		new_ball.change_color()
-		await get_tree().create_timer(1).timeout
+		await get_tree().create_timer(1.5).timeout
 		labelstart.hide()
 		
 
@@ -87,10 +95,10 @@ func game_ended():
 func rotate_arrow():
 	if clockwise==false:
 		#arrow.rotation_degrees.y+=1
-		arrow.rotate_y(0.015)
+		arrow.rotate_y(0.015/2)
 	if clockwise==true:
 		#arrow.rotation_degrees.y-=1
-		arrow.rotate_y(-0.015)
+		arrow.rotate_y(-0.015/2)
 	if arrow.rotation_degrees.y<=-90:
 		clockwise=false
 	if arrow.rotation_degrees.y>=90:
@@ -110,6 +118,7 @@ func get_winner():
 	var lowest_distance=INF
 	var current_distance
 	var winner
+	print(get_tree().get_nodes_in_group("balls"))
 	for ball in get_tree().get_nodes_in_group("balls"):
 		var goal = get_tree().get_first_node_in_group("goal")
 		current_distance=(ball.global_position-goal.global_position).length()
@@ -119,15 +128,16 @@ func get_winner():
 			print(lowest_distance)
 			print(winner)
 	labelstart.show()
-	labelstart.text=str(winner.player)+" wins"
+	labelstart.text=PlayersController.GetPlayerNickName(winner.player)+" wins"
+	#print(PlayersController.GetPlayerNickName(winner.player))
 	ScoreManager.AddVictoryToPlayer(winner.player)
 	await end_game
 	TransitionToNextMinigame()
 	
 	
 func set_double_physics():
-	Engine.time_scale = 2.0
-	Engine.physics_ticks_per_second = 120 
+	Engine.time_scale = 2.5
+	Engine.physics_ticks_per_second = 150
 func set_normal_physics():
 	Engine.time_scale = 1.0
 	Engine.physics_ticks_per_second = 60

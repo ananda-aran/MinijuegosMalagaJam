@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b3o82ov8tjhea"]
+
+[ext_resource type="Shader" uid="uid://dtbj6syxhcck6" path="res://Minigames/GolfMinigame/materials/gold_backgroundshader.tres" id="1_n6ntd"]
+[ext_resource type="Texture2D" uid="uid://txi10qmly6t7" path="res://Minigames/GolfMinigame/assets/level2linedrawing.png" id="2_n6ntd"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_n6ntd")
+shader_parameter/Texture2DParameter = ExtResource("2_n6ntd")
